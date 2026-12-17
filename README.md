@@ -13,7 +13,7 @@
 | 프로젝트 · 역할 | 직접 수행한 작업 | 확인할 근거 |
 |---|---|---|
 | **대장암 GWAS·eQTL 분석** · 개인 분석 | **100개 유전자·144개 조합** 분석, **432회** 통계 결과를 별도 Python 계산으로 검증 | [분석 개요](https://github.com/cxo-ca/crc-gwas-eqtl) · [최종 보고서](https://github.com/cxo-ca/crc-gwas-eqtl/blob/main/reports/final_report.md) |
-| **해답 · SEA THE ANSWER** · 팀 백엔드·AI 연동 | FastAPI·PostgreSQL, 계정·권한, LLM 근거 검증·표·차트, 평가·시연 도구 구현 | [개인 기여·검증](https://github.com/cxo-ca/sea-the-answer) · [팀 코드·실행](https://github.com/dudco/sea-the-answer) |
+| **해답 · SEA THE ANSWER** · LLM Agent·백엔드 | FastAPI·PostgreSQL, 계정·권한, 근거·인용 검증, 선박·계산 문맥 처리. 실제 서버에서 후속 계산 **6/6** 확인 | [개인 기여·검증](https://github.com/cxo-ca/sea-the-answer#readme) · [팀 코드·실행](https://github.com/dudco/sea-the-answer#readme) |
 | **손결 · Ear-Dream** · 팀 프런트엔드 | React Native 인식 결과 화면·후보 수정·문장 전달, **300개 어휘 픽토그램** 적용 | [화면·팀 코드](https://github.com/Ear-Dream/Ear-Dream-Core) · [적용 PR #22](https://github.com/Ear-Dream/Ear-Dream-Core/pull/22) |
 
 ## 주요 프로젝트
@@ -32,22 +32,20 @@
 
 [연구 요약·재분석](https://github.com/cxo-ca/crc-gwas-eqtl) · [한 장 요약(PDF)](https://github.com/cxo-ca/crc-gwas-eqtl/blob/main/reports/overview/research_overview.pdf) · [검증 수치](https://github.com/cxo-ca/crc-gwas-eqtl/blob/main/results/final/final_summary.json)
 
-### 해답 — 근거 확인에서 보고서 승인까지
+### 해답 — 선박 업무의 근거와 계산을 연결하는 백엔드
 
-선내 문서 검색·운항 정보·보고서 초안·승인을 연결하는 **팀 프로젝트**에서 백엔드와 AI 연동을 맡았습니다.
+**동국대학교 캡스톤디자인 4팀 · LLM Agent / 백엔드 · 2026년 12월 17일 최종보고서 및 발표 완료**
 
-**서비스 흐름:** 문서·운항 정보 조회 → 근거·인용 검증 → 답변·표·차트 → 보고서 초안 → 권한에 따른 검토·승인
+선원이 해사 규정과 운항 기록을 한 화면에서 조회하고, 근거와 계산 조건을 확인한 뒤 보고서 초안을 작성하는 서비스입니다. 저는 FastAPI·PostgreSQL 기반 API, LLM과 조회·계산 도구의 연동, 계정·권한, 선박 및 계산 문맥 처리를 맡았습니다.
 
-- **기반·권한:** 초기 MVP와 FastAPI·PostgreSQL 전환, SQLite 이전·백업·복구·충돌 검사, 개인 계정·세션·서버 권한을 구현했습니다. [#1](https://github.com/dudco/sea-the-answer/pull/1) · [#7](https://github.com/dudco/sea-the-answer/pull/7) · [#18](https://github.com/dudco/sea-the-answer/pull/18)
-- **근거·평가:** OpenAI 호환 LLM 연동과 JSON·근거 ID·원문 인용 검증, 실패 시 발췌 전환을 구현했습니다. 한국어 고정 근거 **16사례** 평가 CLI와 재로그인 후 보고서 생성 회귀 수정도 병합됐습니다. [#13](https://github.com/dudco/sea-the-answer/pull/13) · [#20](https://github.com/dudco/sea-the-answer/pull/20)
-- **응답·시연 확장:** 표·차트 출력과 LLM 입력량·시간 제어, **가상 선박 운항 60건**의 시나리오 및 재현·게시 도구를 추가했습니다. [#22](https://github.com/dudco/sea-the-answer/pull/22) · [#26](https://github.com/dudco/sea-the-answer/pull/26)
-- **자동 검증:** 백엔드 테스트·프런트엔드 빌드·격리된 브라우저 검증을 CI로 구성한 [#14](https://github.com/dudco/sea-the-answer/pull/14)는 **병합 완료**입니다.
+- **백엔드와 접근 제어** — FastAPI·PostgreSQL 전환, SQLite 이전, 백업·복구 및 동시 수정 검사, 선원·관리자 개인 계정과 서버 권한 검사를 구현했습니다. [#7](https://github.com/dudco/sea-the-answer/pull/7) · [#18](https://github.com/dudco/sea-the-answer/pull/18)
+- **근거 기반 답변** — OpenAI 호환 모델 연동과 공급자별 인증을 구성했습니다. 근거 ID·원문 인용 검증, 실패 시 발췌 전환, 문서 근거 표와 운항 차트, 한국어 고정 근거 16개 평가 사례를 구현·보완했습니다. [#13](https://github.com/dudco/sea-the-answer/pull/13) · [#20](https://github.com/dudco/sea-the-answer/pull/20) · [#22](https://github.com/dudco/sea-the-answer/pull/22)
+- **선박 질의와 후속 계산** — 선박 약칭·특정 날짜 위치 조회와 동일 대화의 계산 조건 재사용을 구현했습니다. 문서 목록을 조회한 뒤 계산으로 돌아가는 질문의 오분류를 수정했고, 12월 15일 팀 서버의 인증 API에서 **후속 계산 6개 시나리오**와 해답 2호의 날짜별 가상 위치 조회를 확인했습니다. [#32](https://github.com/dudco/sea-the-answer/pull/32) · [#36](https://github.com/dudco/sea-the-answer/pull/36) · [#39](https://github.com/dudco/sea-the-answer/pull/39) · [#46](https://github.com/dudco/sea-the-answer/pull/46)
+- **시연과 검증** — 인천–포트사이드 가상 항차 재현 도구를 개발하고, 백엔드·프런트엔드·브라우저 통합 검증을 GitHub Actions에 구성했습니다. [#26](https://github.com/dudco/sea-the-answer/pull/26) · [#14](https://github.com/dudco/sea-the-answer/pull/14)
 
-**진행 중:** 선박 약칭·과거 날짜 위치·후속 질문 문맥 개선 [#32](https://github.com/dudco/sea-the-answer/pull/32)는 **미병합 PR**입니다.
+**팀 최종 평가:** 17개 항목 중 14개 합격. 평가 서버에서 일반 질의 20건의 P95는 3.05초였으며, 답변·출처 일치율은 16/30으로 개선 과제를 남겼습니다. (2026년 12월 16일 팀 최종보고서 8.2절)
 
-**검증 범위:** 실제 PostgreSQL 통합 검증·모의 UI 회귀·Ollama 실측을 구분해 기록했습니다. 16사례는 평가 세트, 60건은 가상 운항 시연 규모이며 일반 한국어 답변 품질 개선이나 실제 운항 환경의 성능을 뜻하지 않습니다.
-
-[개인 기여·검증 범위](https://github.com/cxo-ca/sea-the-answer) · [팀 앱·실행 안내](https://github.com/dudco/sea-the-answer)
+[개인 기여·실측](https://github.com/cxo-ca/sea-the-answer#readme) · [팀 코드·실행 안내](https://github.com/dudco/sea-the-answer#readme)
 
 ### 손결 — 인식 결과를 의사소통으로 연결하는 화면
 
@@ -78,7 +76,7 @@
 | 영역 | 실제 적용 |
 |---|---|
 | 데이터·통계 | **Python · SQL · R · Pandas · SQLite · coloc** — 자료 정제·집계·통계 분석·독립 검증 |
-| 백엔드·AI | **FastAPI · PostgreSQL · LLM API** — 업무 API·계정 권한·구조화 응답·원문 인용 검사 |
+| 백엔드·AI | **FastAPI · PostgreSQL · OpenAI 호환 API** — 업무 API·계정 권한·도구 연동·원문 인용 검사 |
 | 화면·검증 | **React Native · Expo · TypeScript · Streamlit · pytest · Playwright · Docker Compose** — 입력 UX·분석 화면·회귀·통합 검증 |
 
 ## 수상·협업
@@ -100,4 +98,4 @@
 
 </details>
 
-<sub>프로젝트·PR 상태 확인: 2026-11-18 · 분석 결과는 각 보고서 기준일을 따르며, 팀 프로젝트는 개인 기여와 전체 구현 범위를 구분합니다.</sub>
+<sub>해답 프로젝트와 개인 PR 상태 확인 · 2026-12-17</sub>
