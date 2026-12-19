@@ -14,7 +14,7 @@
 |---|---|---|
 | **대장암 GWAS·eQTL 분석** · 개인 분석 | **100개 유전자·144개 조합** 분석, **432회** 통계 결과를 별도 Python 계산으로 검증 | [분석 개요](https://github.com/cxo-ca/crc-gwas-eqtl) · [최종 보고서](https://github.com/cxo-ca/crc-gwas-eqtl/blob/main/reports/final_report.md) |
 | **해답 · SEA THE ANSWER** · LLM Agent·백엔드 | FastAPI·PostgreSQL, 계정·권한, 근거·인용 검증, 선박·계산 문맥 처리. 실제 서버에서 후속 계산 **6/6** 확인 | [개인 기여·검증](https://github.com/cxo-ca/sea-the-answer#readme) · [팀 코드·실행](https://github.com/dudco/sea-the-answer#readme) |
-| **손결 · Ear-Dream** · 팀 프런트엔드 | React Native 인식 결과 화면·후보 수정·문장 전달, **300개 어휘 픽토그램** 적용 | [화면·팀 코드](https://github.com/Ear-Dream/Ear-Dream-Core) · [적용 PR #22](https://github.com/Ear-Dream/Ear-Dream-Core/pull/22) |
+| **손결 · Ear-Dream** · 팀 프론트엔드 | React Native 인식 결과 화면·후보 수정·문장 전달, **300개 어휘 픽토그램** 적용 | [화면·팀 코드](https://github.com/Ear-Dream/Ear-Dream-Core) · [적용 PR #22](https://github.com/Ear-Dream/Ear-Dream-Core/pull/22) |
 
 ## 주요 프로젝트
 
@@ -49,7 +49,7 @@
 
 ### 손결 — 인식 결과를 의사소통으로 연결하는 화면
 
-한손 수어 의사소통 보조 서비스인 **SKT FLY AI 9기 팀 프로젝트**에서 React Native·Expo 프런트엔드를 담당했습니다.
+한손 수어 의사소통 보조 서비스인 **SKT FLY AI 9기 팀 프로젝트**에서 React Native·Expo 프론트엔드를 담당했습니다.
 
 **화면 흐름:** 인식 단어 누적 → 후보 선택으로 오인식 수정 → 문장 조합·전달
 
